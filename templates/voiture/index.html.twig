@@ -1,0 +1,30 @@
+
+<h1>Ajouter une Voiture</h1>
+<form method="post">
+    {{ form_widget(formV) }}
+    <input type="submit" value="addVoiture">
+</form>
+<h2>Liste des voitures</h2>
+<table border="1">
+    <tr>
+        <td>Serie</td>
+        <td>Date Mise en Marche</td>
+        <td>Modele</td>
+        <td>Action</td>
+        <td>MAJ</td>
+    </tr>
+    {% for v in listeVoiture %}
+        <tr>
+            <td>{{ v.serie }}</td>
+            <td>{{ v.dateMiseEnMarche | date }}</td>
+            <td>{{ v.modele }}</td>
+            <td>
+                <a href="{{ path('voitureDelete', {'id': v.id}) }}">Supprimer</a>
+            </td>
+            <td>
+                <a href="{{ path('voitureUpdate', {'id': v.id}) }}">Mettre à jour</a>
+            </td>
+        </tr>
+    {% endfor %}
+ 
+</table>
